@@ -3,5 +3,6 @@ USER root
 RUN mkdir -p /configs /data
 COPY entrypoint.sh /entrypoint.sh
 COPY config.yml /configs/config.yml
-RUN chmod +x /entrypoint.sh
+RUN chmod +x /entrypoint.sh && \
+    sed -i 's/\r$//' /entrypoint.sh
 ENTRYPOINT ["/entrypoint.sh"]

@@ -1,0 +1,34 @@
+services:
+  user:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8002:8002" # Admin API
+      - "8005:8005" # WebSocket
+      - "8020:8020" # HTTP
+    volumes:
+      - user_data:/data
+      - ./config.yml:/configs/config.yml:ro
+    environment:
+      - ADMIN_API_KEY=secure-key
+      - JWT_SECRET=secure-jwt
+      - WALLET_KEY=secure-wallet-key
+      - WEBHOOK_URL=http://host.docker.internal:8084/did/backend/webhook/user
+    networks:
+      - ticket-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8020/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  ticket-network:
+    external: true
+
+volumes:
+  user_data:
+

@@ -1,4 +1,3 @@
-version: '3.8'
 services:
   user:
     build:
@@ -10,6 +9,7 @@ services:
       - "8020:8020" # HTTP
     volumes:
       - user_data:/data
+      - ./config.yml:/configs/config.yml:ro
     environment:
       - ADMIN_API_KEY=secure-key
       - JWT_SECRET=secure-jwt
@@ -18,6 +18,7 @@ services:
 networks:
   default:
     name: ticket-network
+    external: true
 volumes:
   user_data:
 
